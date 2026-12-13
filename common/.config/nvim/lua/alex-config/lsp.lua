@@ -156,6 +156,8 @@ M.servers = {
 	ltex_plus = {},
 
 	elixirls = {},
+
+	luau_lsp = require("alex-config.ppu").luau_lsp,
 }
 
 -- Servers that are managed outside of Mason (cargo, npm, system packages, etc.)

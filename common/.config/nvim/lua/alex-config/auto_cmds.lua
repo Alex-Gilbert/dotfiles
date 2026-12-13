@@ -12,6 +12,15 @@ M.set_base_autocmds = function()
 		end,
 	})
 
+	-- tuios edit_scrollback (alt+s) opens a temp tuios-scrollback-* file: quit after a yank, as tmux M-s did
+	vim.api.nvim_create_autocmd("BufReadPost", {
+		pattern = "*tuios-scrollback-*",
+		once = true,
+		callback = function()
+			require("alex-config.tmux-yank-close")
+		end,
+	})
+
 	-- Macro recording visual feedback
 	local macro_group = vim.api.nvim_create_augroup("macro-recording", { clear = true })
 

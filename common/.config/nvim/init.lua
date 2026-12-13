@@ -18,3 +18,4 @@ require("lazy").setup("plugins")
 
 -- Set up autocmds (after plugins are loaded for colorscheme access)
 require("alex-config.auto_cmds").set_base_autocmds()
+require("alex-config.ppu").setup()

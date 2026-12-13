@@ -1241,6 +1241,9 @@ M.cook_keys = {
 	{ "<leader>kw", "<cmd>Cook why<cr>", desc = "[K]itchen [W]hy (cache explorer)" },
 	{ "<leader>ks", "<cmd>Cook stop<cr>", desc = "[K]itchen [S]top" },
 	{ "<leader>kq", "<cmd>Cook quickfix<cr>", desc = "[K]itchen errors to [Q]uickfix" },
+	{ "<leader>kh", "<cmd>Cook here<cr>", desc = "[K]itchen: recipes that read or make t[H]is file" },
+	{ "<leader>ka", "<cmd>Cook affected<cr>", desc = "[K]itchen [A]ffected since main" },
+	{ "<leader>kA", "<cmd>Cook audit<cr>", desc = "[K]itchen [A]udit undeclared reads" },
 }
 
 return M

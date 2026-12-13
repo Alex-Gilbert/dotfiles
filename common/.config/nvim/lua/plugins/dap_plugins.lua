@@ -121,15 +121,19 @@ local M = {
 		},
 		keys = require("alex-config.keymaps").neotest_keys,
 		config = function()
-			require("neotest").setup({
-				adapters = {
-					require("neotest-dotnet"),
-					require("neotest-elixir"),
-					require("neotest-golang"),
-					require("rustaceanvim.neotest"),
-					require("neotest-vitest"),
-				},
-			})
+			local adapters = {
+				require("neotest-dotnet"),
+				require("neotest-elixir"),
+				require("neotest-golang"),
+				require("rustaceanvim.neotest"),
+				require("neotest-vitest"),
+			}
+			-- ships in cook.nvim, which only loads where ~/dev/cook.nvim exists
+			local ok, cook = pcall(require, "neotest-cook")
+			if ok then
+				table.insert(adapters, cook)
+			end
+			require("neotest").setup({ adapters = adapters })
 		end,
 	},
 }
