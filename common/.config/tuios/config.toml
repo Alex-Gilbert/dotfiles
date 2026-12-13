@@ -27,16 +27,19 @@ theme = 'none'  # keep the terminal's own Kanagawa palette; tuios's kanagawa dif
 motion = 'none'  # no animations, anywhere
 preferred_shell = '/usr/bin/fish'  # the daemon may inherit SHELL=zsh from whatever started it
 scrollback_lines = 50000
+link_opener = 'firefox --new-window'  # hints ctrl+label and ctrl-click: a fresh window, not a tab
 dockbar_position = 'bottom'
-# tmux look: one plain line between panes, green when focused, no title
-# bars, buttons or scrollbars; a one-row status bar at the bottom.
+# tmux look: a plain frame per pane, green when focused, the pane
+# name sitting in its top border; no buttons or scrollbars; a one-row
+# status bar at the bottom.
 border_style = 'normal'
 border_focused_color = '#98bb6c'
 border_unfocused_color = '#54546d'
 dock_compact = true
 dock_workspace_tab_format = '{index} {name}'
-shared_borders = true
-window_title_position = 'hidden'
+shared_borders = false  # shared borders draw only dividers: no frame, so no pane name
+window_title_position = 'top'
+window_title_style = 'plain'
 hide_window_buttons = true
 hide_scrollbar = true
 # tmux has no modes: clicking or focusing a pane means typing in it
@@ -47,6 +50,16 @@ nvim_navigation = true  # C-hjkl walk nvim splits first (navigation_plugins.lua 
 
 [appearance.sidebar]
 enabled = false  # leader b toggles the rail
+
+[dock]
+# tab numbers left, session name center; pane names live in the borders now
+left = ['mode', 'workspaces', 'trail', 'tape']
+center = ['custom/session']
+
+# the built-in session component has no length cap; custom ones stop at 24 cells with …
+[dock.custom.session]
+command = 'printf %s "$TUIOS_SESSION"'
+refresh = 'event:after-attach'
 
 [startup]
 daemon = true  # without it, a bare `tuios` runs standalone: no saved sessions, no hooks
@@ -101,6 +114,8 @@ prefix_rename_window = []  # r reloads, as in tmux; rename is alt+t r
 reload_config = ['r']
 command_palette = [':', 'P']
 close_workspace = ['&']
+hints = ['space', 'F']  # tmux-thumbs was prefix space
+prefix_toggle_tiling = []  # had space; the after-attach hook keeps tiling on
 
 [menus.tab-mode]
 title = 'Tab'

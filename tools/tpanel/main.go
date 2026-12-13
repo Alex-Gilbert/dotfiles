@@ -211,10 +211,18 @@ func pickDir(hostName string, dirs []string) tea.Cmd {
 // dirSession names a folder's session the way ftz does: its basename, dots as underscores.
 func dirSession(dir string) string { return strings.ReplaceAll(filepath.Base(dir), ".", "_") }
 
-// createRemote starts a detached session in a folder on a host, through that
-// host's own tuios: `tuios new --host` cannot take a remote --cwd.
-func createRemote(h host, name, dir string) tea.Cmd {
+// createDetached starts a detached session in a folder, here or through a
+// host's own tuios: `tuios new --host` cannot take a remote --cwd, and
+// `switch-session --create --cwd` and `attach -c` leave the first pane outside the folder.
+func createDetached(h host, name, dir string) tea.Cmd {
 	return func() tea.Msg {
+		if h.Name == "local" {
+			out, err := exec.Command("tuios", "new", name, "--cwd", dir, "--detach").CombinedOutput()
+			if err != nil {
+				err = fmt.Errorf("%s", strings.TrimSpace(string(out)))
+			}
+			return createdMsg{h.Name, name, err}
+		}
 		tuiosBin := h.Command
 		if tuiosBin == "" {
 			tuiosBin = remotePath + "tuios"
@@ -421,11 +429,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				return m.open(h.Name, name, false, "")
 			}
 		}
-		if h.Name == "local" {
-			return m.open("local", name, true, msg.dir)
-		}
 		m.note = "starting " + name + " on " + h.Name + "…"
-		return m, createRemote(*h, name, msg.dir)
+		return m, createDetached(*h, name, msg.dir)
 	case createdMsg:
 		if msg.err != nil {
 			m.err = msg.err.Error()
